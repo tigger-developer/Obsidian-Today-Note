@@ -84,7 +84,7 @@ The release files are the same three files listed above. `make build` validates
 that they are present and that `manifest.json` carries an `x.y.z` version.
 
 Marketplace preparation is tracked in
-[W002 - marketplace prep](specs/002-marketplace-prep/spec.org).
+[W002 - marketplace prep](tickets/002-marketplace-prep/spec.org).
 
 ## Releasing
 

@@ -69,7 +69,7 @@ provides a durable cross-cutting category that the standard tags cannot express.
 :CREATED: YYYY-MM-DD
 :END:
 
-- *Specification:* [[file:../specs/NNN-concise-descriptor/spec.org][WNNN - Concise descriptor]]
+- *Specification:* [[file:../tickets/NNN-concise-descriptor/spec.org][WNNN - Concise descriptor]]
 #+end_example
 
 Use =OWNER= and =BRANCH= properties only when concurrent work needs explicit
@@ -86,8 +86,8 @@ classification; it is provenance, not current state.
 :CREATED: 2026-09-08
 :END:
 
-- *Specification:* [[file:../specs/001-today-note-access/spec.org][W001 - open one fixed note from command and icon]]
-- *Validation:* [[file:../specs/001-today-note-access/validation.org][W001 - validation record]]
+- *Specification:* [[file:../tickets/001-today-note-access/spec.org][W001 - open one fixed note from command and icon]]
+- *Validation:* [[file:../tickets/001-today-note-access/validation.org][W001 - validation record]]
 - *User validation:* All five user tests PASS by user validation on 2026-09-16.
   Earlier partial acceptance is retained in the validation history.
 
@@ -99,8 +99,8 @@ classification; it is provenance, not current state.
 :CREATED: 2026-09-16
 :END:
 
-- Specification :: [[file:../specs/002-marketplace-prep/spec.org][W002 - marketplace prep skeleton]]
-- Validation :: [[file:../specs/002-marketplace-prep/validation.org][W002 - preparation checks]]
+- Specification :: [[file:../tickets/002-marketplace-prep/spec.org][W002 - marketplace prep skeleton]]
+- Validation :: [[file:../tickets/002-marketplace-prep/validation.org][W002 - preparation checks]]
 
 * Foundation - today-note-custom-hotkey
 :PROPERTIES:

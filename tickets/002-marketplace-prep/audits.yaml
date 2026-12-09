@@ -91,10 +91,10 @@ audits:
             - path: /Users/tigger/code/tigoss/obsidian-today-note/scripts/install.sh
               sha256: af454a017450d42788833746527f9dca3f7af1422fc60fba9e02959514b4b058
               bytes: 1908
-            - path: /Users/tigger/code/tigoss/obsidian-today-note/specs/002-marketplace-prep/spec.org
+            - path: /Users/tigger/code/tigoss/obsidian-today-note/tickets/002-marketplace-prep/spec.org
               sha256: 7f738ebb99eb382d013c498b94f3147590d39ab65acd1b16f8c88fef8614ef8f
               bytes: 5124
-            - path: /Users/tigger/code/tigoss/obsidian-today-note/specs/002-marketplace-prep/validation.org
+            - path: /Users/tigger/code/tigoss/obsidian-today-note/tickets/002-marketplace-prep/validation.org
               sha256: c1e8c4517d50ec47632d011d68b50c3b80308820a11eb2ac4dc5664158ad6cf8
               bytes: 2097
             - path: /Users/tigger/code/tigoss/obsidian-today-note/styles.css
@@ -187,10 +187,10 @@ audits:
             - path: /Users/tigger/code/tigoss/obsidian-today-note/scripts/install.sh
               sha256: 5259990fad87f6a3c2bd83cdd3fa3a0385c3549a7053b37ad0b63b147fc5465e
               bytes: 1921
-            - path: /Users/tigger/code/tigoss/obsidian-today-note/specs/002-marketplace-prep/spec.org
+            - path: /Users/tigger/code/tigoss/obsidian-today-note/tickets/002-marketplace-prep/spec.org
               sha256: a38b1648315072fc5496294654801d7c5313af7741356d3e0e9fc056d51cb443
               bytes: 9786
-            - path: /Users/tigger/code/tigoss/obsidian-today-note/specs/002-marketplace-prep/validation.org
+            - path: /Users/tigger/code/tigoss/obsidian-today-note/tickets/002-marketplace-prep/validation.org
               sha256: afecf7df4fec546f449389d0bd109d28656ba37ceca17776aead56414f5af513
               bytes: 5417
             - path: /Users/tigger/code/tigoss/obsidian-today-note/styles.css

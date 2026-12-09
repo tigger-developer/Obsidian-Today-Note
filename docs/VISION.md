@@ -53,7 +53,7 @@ The following are explicit non-goals for the foreseeable releases:
 No product roadmap beyond this deliberately small feature is authorized.
 
 Preparation for the Obsidian community directory is authorized and tracked in
-[W002 - marketplace prep](../specs/002-marketplace-prep/spec.org). That work
+[W002 - marketplace prep](../tickets/002-marketplace-prep/spec.org). That work
 covers package identity, licensing, public documentation, and version-matched
 GitHub releases. Submitting the plugin to the community directory, and the
 review and maintenance obligations that follow, remains a separate decision
@@ -76,7 +76,7 @@ is the only distribution route.
 
 - **Stored path representation:** the plugin stores the vault-relative path
   reported by Obsidian's public vault APIs, not a filesystem absolute path.
-  Settled in [W001 - fixed-note access](../specs/001-today-note-access/spec.org)
+  Settled in [W001 - fixed-note access](../tickets/001-today-note-access/spec.org)
   and reflected in the delivered settings view.
 - **Unavailable-target feedback:** the command and the ribbon icon both display
   an Obsidian notice when no note is configured or the configured path does not
