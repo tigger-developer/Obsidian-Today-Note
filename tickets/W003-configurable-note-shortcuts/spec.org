@@ -81,20 +81,52 @@ user. Opening a note neither creates it nor appends content.
 - Repeated selection :: Prevent duplicate additional entries for the same path.
 
 * Solution Design
-- Storage :: Preserve =targetPath=. Add a list of ={id, path}= entries,
-  defaulting to empty for existing installs. Allocate a stable unique ID on
-  addition. Never derive it from list position or reuse a removed identity.
-- Commands :: Preserve =open-today-note= and the released manifest ID.
-  Register extras at load and reconcile affected commands on settings changes.
-  Share the existing vault lookup and file-opening behaviour.
-- Settings :: Reuse the Markdown fuzzy picker. Display full paths, use
-  accessible controls and direct users to Settings -> Hotkeys. Keep one Today
-  ribbon icon. Extra shortcuts have no default key combinations.
-- Persistence :: Commit edits serially and report save failure. Display the
-  last persisted configuration if an update fails.
-- Security impact :: Store only vault-relative paths and opaque command IDs
-  in plugin data. Use public Obsidian APIs. No note content, network calls,
-  filesystem access or new dependencies are needed.
+:PROPERTIES:
+:CUSTOM_ID: solution-design
+:END:
+
+** Settings and note selection
+
+Place an *Add note* button below the existing Today picker. Choosing a Markdown
+file adds a row labelled with its full vault-relative path. Each row has
+*Change note* and *Remove* controls. Cancel leaves the list as it was.
+If the chosen path already belongs to another additional entry, keep both
+settings and commands as they were and identify the existing entry.
+
+** Stored settings and compatibility
+
+Keep =targetPath= for Today. Store additional entries in =shortcuts=, an
+array of objects with a stable =id= and a vault-relative =path=. Read an
+absent array as empty, so loading a legacy configuration requires no write.
+A change of target replaces only the path. Generate a fresh identity on
+addition, including when a previously removed file is added again.
+
+** Commands and keyboard bindings
+
+On load, register =open-today-note= and one command per additional entry.
+Use the persisted entry ID in the command ID and its path in the visible
+command name. Obsidian owns key assignment in *Settings -> Hotkeys*.
+
+After adding an entry, register its command. After changing its path, replace
+the command under the same ID with its updated name and target. On removal,
+withdraw that command using =Plugin.removeCommand= with its local ID.
+Other commands and the Today ribbon keep their existing identities.
+
+** Opening a note and handling errors
+
+Resolve the configured path through the existing vault lookup and open the
+resulting file in the current leaf. If it is unavailable, show a notice and
+retain the path so the user can repair it through *Change note*.
+
+Serialize settings edits. Build each proposed configuration from the most
+recent saved state and await persistence before updating commands and rows.
+On save failure, keep the previous state and report the failure.
+
+** Security impact
+
+Persist only vault-relative paths and command identities in plugin settings.
+Selection and opening use Obsidian's public APIs. The plugin needs no note
+content, external service, direct filesystem access or new dependency.
 
 * Delivery Handoff
 :PROPERTIES:
