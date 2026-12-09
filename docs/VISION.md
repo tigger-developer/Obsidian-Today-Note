@@ -4,8 +4,8 @@
 
 ## Purpose
 
-`today-note-custom-hotkey` provides a dependable shortcut to one user-selected
-note in an Obsidian vault. The note is a single fixed file chosen by the user;
+`today-note-custom-hotkey` provides a dependable shortcut to each user-selected
+note in an Obsidian vault. The Today note is a fixed file chosen by the user;
 it is not an Obsidian Daily Note, is not dated, and does not change name.
 
 ## Intended users and context
@@ -19,16 +19,17 @@ interface.
 
 The released plugin provides:
 
-- one configuration entry for the selected vault note;
-- one Obsidian command, `Open today note`, to which the user assigns a keyboard
+- a Today selection and an editable list of additional vault notes;
+- a Today command, `Open today note`, to which the user assigns a keyboard
   shortcut through Obsidian's own Hotkeys settings; and
+- a separately bindable command per additional note; and
 - one small Obsidian ribbon icon on macOS and iOS that invokes the same action.
 
 If the selected note cannot be resolved, the ribbon icon changes to a red
 warning state with a warning glyph, and invoking the command or icon displays a
 notice, so that the problem is apparent without opening or modifying a note.
 
-The plugin stores only the selected note's vault-relative path in its standard
+The plugin stores vault-relative paths and stable shortcut identifiers in its standard
 Obsidian plugin configuration. Obsidian owns the hotkey assignment. The plugin
 never writes note content.
 
@@ -41,7 +42,6 @@ The following are explicit non-goals for the foreseeable releases:
 
 - integration with Obsidian Daily Notes;
 - date rollover or date-based lookup;
-- multiple configured notes;
 - note creation or templates;
 - widgets or operating-system shortcuts outside Obsidian;
 - URL-scheme integration;
@@ -99,6 +99,8 @@ self-review of the foundation documents, not an independent audit. Foundation
 approval is recorded separately in that document.
 
 ## Document changelog
+
+- 2026-12-09: W003 supersedes the original single-note limit for keyboard commands.
 
 - **0.2.3, 2026-09-16:** the version header is Markdown rather than an embedded
   HTML comment, so it renders with the document.

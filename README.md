@@ -1,7 +1,6 @@
 # Daily Note Key
 
-This is a very simple Obsidian plugin: a ribbon button and a configurable
-keyboard shortcut that open one pre-selected note. That is all.
+Open your Today note from the ribbon and assign individual keyboard shortcuts to other notes in the vault.
 
 The note can be any Markdown note in the vault. I use this for my "today" note, 
 which is always the same file (not to be confused with daily notes), hence the name.
@@ -17,7 +16,12 @@ which is always the same file (not to be confused with daily notes), hence the n
    calendar icon in Obsidian's ribbon. The icon is also the in-app access route
    intended for iOS.
 
-The selected path persists in plugin settings; Obsidian manages the hotkey.
+5. Under **Additional note shortcuts**, choose **Add note** for each other
+   file, then bind **Daily Note Key: Open <vault-relative path>** under
+   **Hotkeys**. **Change note** keeps the assigned key. **Remove** withdraws
+   that command. If the file moves, select its new path.
+
+The Today path persists in plugin settings; Obsidian manages the hotkey.
 The settings reset control clears the selection. **Back** closes settings.
 
 If no note is selected, or the selected path no longer exists, the ribbon icon
@@ -50,7 +54,7 @@ directory and settings untouched; it does not migrate them.
 
 ## Privacy
 
-The plugin stores only the selected vault-relative note path in its settings.
+The plugin stores vault-relative paths and stable command identifiers in its settings.
 It lists Markdown file paths for selection and asks Obsidian to open the exact
 file. It does not read note contents, modify notes, contact external services,
 collect telemetry, or require an account.

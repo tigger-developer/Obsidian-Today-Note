@@ -9,14 +9,14 @@ inside Obsidian on macOS and iOS. Obsidian owns the vault, note rendering,
 editing interface, command palette, keyboard binding, plugin settings storage,
 and plugin lifecycle.
 
-The plugin owns only the configuration needed to identify one selected note,
-the command that opens it, and the in-app icon that invokes that command. It
+The plugin owns only the configuration needed to identify selected notes,
+the commands that open them, and the in-app icon that invokes that command. It
 does not own note content, vault backup, synchronization, or deployment.
 
 ## Components and flows
 
-- **Settings component** presents selection of one file from the current
-  Obsidian vault, persists the selected note path through the standard plugin
+- **Settings component** presents selection of Markdown files from the current
+  Obsidian vault, persists the Today path and additional path/identifier pairs through the standard plugin
   settings mechanism, and offers controls to clear the selection and to close
   the settings view. Keyboard shortcuts are assigned in Obsidian's own Hotkeys
   settings and are not stored by the plugin.
@@ -34,9 +34,10 @@ does not own note content, vault backup, synchronization, or deployment.
 
 The flow is:
 
-1. The user selects one file in plugin configuration.
-2. The plugin stores that file's vault-relative path in standard Obsidian
-   plugin configuration.
+1. The user picks a Today note or adds, changes or removes an additional shortcut.
+2. The plugin serializes edits in standard settings. After saving, it registers or
+   withdraws the affected commands. An additional command keeps its ID across
+   target changes. Today retains its existing command and ribbon icon.
 3. The user invokes either the keyboard command or the in-app icon.
 4. Obsidian opens the selected file in its normal interface.
 5. If resolution fails, the icon is red with a warning glyph and the invocation
@@ -64,8 +65,8 @@ The flow is:
 
 ## Data and trust boundaries
 
-The plugin receives a file selection from the user and persists only that
-selection in Obsidian's plugin configuration. It reads file identity and
+The plugin receives a file selection from the user and persists its path and, for an additional shortcut, its stable
+command identifier in Obsidian's plugin configuration. It reads file identity and
 availability through Obsidian's vault APIs and requests opening through
 Obsidian. Note contents remain under Obsidian's ownership and are not written
 by this plugin.
@@ -156,6 +157,8 @@ acceptance criteria, and implementation tasks belong in a separately approved
 change specification.
 
 ## Document changelog
+
+- 2026-12-09: W003 extends keyboard navigation to additional configured notes.
 
 - **0.3.3, 2026-09-16:** the version header is Markdown rather than an embedded
   HTML comment, so it renders with the document.
