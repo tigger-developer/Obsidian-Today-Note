@@ -102,14 +102,14 @@ classification; it is provenance, not current state.
 - Specification :: [[file:../tickets/002-marketplace-prep/spec.org][W002 - marketplace prep skeleton]]
 - Validation :: [[file:../tickets/002-marketplace-prep/validation.org][W002 - preparation checks]]
 
-** TODO W003 - configurable note shortcuts :feature:
+** REVIEW W003 - configurable note shortcuts :feature:
 :PROPERTIES:
 :CUSTOM_ID: w003
 :SOURCE: operator
 :CREATED: 2026-12-09
 :END:
 
-- Specification :: [[file:../tickets/W003-configurable-note-shortcuts/spec.org][Configurable note shortcuts]] (definition pending).
+- Specification :: [[file:../tickets/W003-configurable-note-shortcuts/spec.org][Configurable note shortcuts]]
 
 * Foundation - today-note-custom-hotkey
 :PROPERTIES:

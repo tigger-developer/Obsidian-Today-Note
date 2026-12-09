@@ -1,0 +1,28 @@
+schema: sdlc-audit-record/v1
+ticket: W003
+history: []
+resets: []
+reviews:
+  - id: definition-c1-r1
+    timestamp: "2026-12-09T16:33:24Z"
+    profile: SDLC
+    gate: definition
+    cycle: 1
+    round: 1
+    method: self
+    reviewer: current author session
+    recorder: current author session
+    separation: same context
+    candidate:
+      commit: cda38e1285f1bddd64d43fc05fc6bdb453373cdf
+      delta: null
+    verdict: PASS
+    criteria: [scope, stable command identity, compatibility, security impact, host test traceability]
+    evidence:
+      - spec.org maps all three acceptance criteria to a real Obsidian user test.
+      - main.js and manifest.json establish the existing released command and plugin IDs.
+      - Obsidian public API declares Plugin.removeCommand available since 1.7.2 for dynamic registration.
+    findings: []
+    prior_finding_dispositions: []
+    provisional_conditions: []
+    limitations: [Definition only. Host behaviour awaits user testing.]
