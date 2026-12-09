@@ -102,7 +102,7 @@ classification; it is provenance, not current state.
 - Specification :: [[file:../tickets/002-marketplace-prep/spec.org][W002 - marketplace prep skeleton]]
 - Validation :: [[file:../tickets/002-marketplace-prep/validation.org][W002 - preparation checks]]
 
-** REVIEW W003 - configurable note shortcuts :feature:
+** ACTIVE W003 - configurable note shortcuts :feature:
 :PROPERTIES:
 :CUSTOM_ID: w003
 :SOURCE: operator

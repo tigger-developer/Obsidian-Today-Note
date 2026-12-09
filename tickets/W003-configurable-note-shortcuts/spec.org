@@ -1,7 +1,7 @@
 #+TITLE: W003 - Configurable note shortcuts
 #+SCHEMA: 12
 #+STARTUP: overview
-#+OPERATOR_SIGNOFF: PENDING
+#+OPERATOR_SIGNOFF: APPROVED 2026-12-09
 
 * Synopsis
 :PROPERTIES:

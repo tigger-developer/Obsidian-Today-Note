@@ -1,0 +1,13 @@
+#+TITLE: W003 - Configurable note shortcut validation
+#+SCHEMA: 2
+#+STARTUP: content
+#+TODO: AMBER RED | GREEN
+
+* User tests
+** AMBER UT003.1 - Bind and exercise shortcuts in Obsidian :testdef:
+:PROPERTIES:
+:CUSTOM_ID: ut-003-1-result
+:REASON: Awaiting operator validation in Obsidian on macOS and iOS.
+:END:
+
+- Procedure :: [[file:spec.org::#ut-003-1][Bind and exercise shortcuts in Obsidian]]
