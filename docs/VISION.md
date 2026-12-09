@@ -17,15 +17,15 @@ interface.
 
 ## Delivered outcome
 
-The released plugin provides:
+The plugin provides:
 
 - a Today selection and an editable list of additional vault notes;
 - a Today command, `Open today note`, to which the user assigns a keyboard
   shortcut through Obsidian's own Hotkeys settings; and
 - a separately bindable command per additional note; and
-- one small Obsidian ribbon icon on macOS and iOS that invokes the same action.
+- one small Obsidian ribbon icon on macOS and iOS that invokes the Today command.
 
-If the selected note cannot be resolved, the ribbon icon changes to a red
+If the Today note cannot be resolved, the ribbon icon changes to a red
 warning state with a warning glyph, and invoking the command or icon displays a
 notice, so that the problem is apparent without opening or modifying a note.
 

@@ -10,7 +10,7 @@ editing interface, command palette, keyboard binding, plugin settings storage,
 and plugin lifecycle.
 
 The plugin owns only the configuration needed to identify selected notes,
-the commands that open them, and the in-app icon that invokes that command. It
+the commands that open them, and the in-app icon that opens Today. It
 does not own note content, vault backup, synchronization, or deployment.
 
 ## Components and flows
@@ -40,8 +40,8 @@ The flow is:
    target changes. Today retains its existing command and ribbon icon.
 3. The user invokes either the keyboard command or the in-app icon.
 4. Obsidian opens the selected file in its normal interface.
-5. If resolution fails, the icon is red with a warning glyph and the invocation
-   raises an Obsidian notice; the plugin does not create or alter a replacement
+5. An unavailable target raises a notice. An unavailable Today path also
+   shows a red warning glyph on the ribbon; the plugin does not create or alter a replacement
    note.
 
 ## Technology choices
@@ -106,8 +106,7 @@ Publishing is an explicit operator action; signing is automatic and separate:
 ## Failure and compatibility behaviour
 
 - A missing, renamed, duplicated-by-name, or otherwise inaccessible target is
-  represented by the red warning icon and warning glyph, and invoking the
-  command or icon raises an Obsidian notice.
+  reported on invocation. The ribbon warning glyph reflects only the Today path.
 - The plugin does not guess among duplicate names and does not create a file
   when the target is unavailable.
 - Obsidian's lifecycle facilities must make enable, disable, reload, and
