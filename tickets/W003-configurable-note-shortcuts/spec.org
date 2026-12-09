@@ -1,0 +1,111 @@
+#+TITLE: W003 - Configurable note shortcuts
+#+SCHEMA: 12
+#+STARTUP: overview
+#+OPERATOR_SIGNOFF: PENDING
+
+* Synopsis
+:PROPERTIES:
+:CUSTOM_ID: summary
+:END:
+** Outcome
+- Open any configured note with its *own keyboard shortcut*.
+** Before
+- Settings offer a single Today note picker.
+** After
+- Use *Add note* repeatedly and bind each command in Obsidian Hotkeys.
+** Changes
+- Change or remove an additional target from the same settings panel.
+** Unchanged
+- The original Today command, selection and ribbon behaviour continue.
+** Edge cases
+- Show full paths for identically named notes. Report missing targets.
+** Decisions
+- Extra commands open existing Markdown files. Obsidian owns key bindings.
+** Next step
+- Review this definition before implementation.
+
+-----
+* Context
+The single-target boundary in [[file:../../docs/VISION.md][Vision]] and
+[[file:../../docs/ARCHITECTURE.md][Architecture]] is extended for keyboard commands.
+Inbox and Quick Capture are examples of ordinary vault files selected by the
+user. Opening a note neither creates it nor appends content.
+
+* Acceptance Criteria
+** AC003.1 - Manage additional notes :ac:
+:PROPERTIES:
+:CUSTOM_ID: ac-003-1
+:END:
+- Criterion :: Settings expose *Add note*, change and remove. Every selected
+  additional path has an independently bindable command identified to the user
+  by its full vault-relative path. There is no configured maximum.
+- Proven by :: [[#ut-003-1][UT003.1]].
+** AC003.2 - Preserve command identity :ac:
+:PROPERTIES:
+:CUSTOM_ID: ac-003-2
+:END:
+- Criterion :: Existing Today settings and bindings survive upgrade within the
+  same plugin ID. Extra bindings survive restart, retargeting and removal of
+  other entries. Removing an entry withdraws its command.
+- Proven by :: [[#ut-003-1][UT003.1]].
+** AC003.3 - Resolve exact paths :ac:
+:PROPERTIES:
+:CUSTOM_ID: ac-003-3
+:END:
+- Criterion :: Invoking a shortcut opens its exact file in the current leaf.
+  An unavailable target raises a notice without opening another file.
+- Proven by :: [[#ut-003-1][UT003.1]].
+
+* Test Definitions
+** UT003.1 - Bind and exercise shortcuts in Obsidian :testdef:
+:PROPERTIES:
+:CUSTOM_ID: ut-003-1
+:END:
+- Covers :: [[#ac-003-1][AC003.1]], [[#ac-003-2][AC003.2]], [[#ac-003-3][AC003.3]].
+- Setup :: Start with a bound Today command and legacy targetPath setting.
+- Procedure :: Upgrade, cancel the picker once, add two same-named notes from
+  different folders, assign different hotkeys and invoke each. Reload the
+  plugin. Retarget one entry, remove the other, and invoke the retained key.
+  Rename its target in the vault and invoke again. Check Today by key and ribbon.
+- Expected :: Cancellation adds nothing. Both additional commands open their
+  exact paths before and after reload. The retained key opens the replacement.
+  The removed command disappears. A missing target raises a notice. Today
+  still opens its original file.
+- Evidence :: Record observations on macOS and iOS in validation.org.
+  Real host command registration, settings persistence and keyboard dispatch
+  are the integration boundary. A mock host cannot establish these outcomes.
+
+* Edge Cases
+- Cancellation :: Keep the previous selection and command set.
+- Missing file :: Retain the configured path for repair through the picker.
+- Repeated selection :: Prevent duplicate additional entries for the same path.
+
+* Solution Design
+- Storage :: Preserve =targetPath=. Add a list of ={id, path}= entries,
+  defaulting to empty for existing installs. Allocate a stable unique ID on
+  addition. Never derive it from list position or reuse a removed identity.
+- Commands :: Preserve =open-today-note= and the released manifest ID.
+  Register extras at load and reconcile affected commands on settings changes.
+  Share the existing vault lookup and file-opening behaviour.
+- Settings :: Reuse the Markdown fuzzy picker. Display full paths, use
+  accessible controls and direct users to Settings -> Hotkeys. Keep one Today
+  ribbon icon. Extra shortcuts have no default key combinations.
+- Persistence :: Commit edits serially and report save failure. Display the
+  last persisted configuration if an update fails.
+- Security impact :: Store only vault-relative paths and opaque command IDs
+  in plugin data. Use public Obsidian APIs. No note content, network calls,
+  filesystem access or new dependencies are needed.
+
+* Delivery Handoff
+:PROPERTIES:
+:CUSTOM_ID: delivery-handoff
+:END:
+- Authorities :: [[file:../../.sdlc/project.yaml][Project profile]], Vision,
+  Architecture and [[file:../../main.js][existing implementation]].
+- Entry :: Reviewed definition and operator sign-off.
+- Implementation :: Extend the existing settings tab, picker and command
+  registration. Run project lint and the real-host user test above.
+- Documentation :: Update README, manifest description, Vision and Architecture.
+  Distinguish same-ID upgrades from vault installs using the older
+  =daily-note-key-plugin= ID, which require binding the released command.
+- Records :: [[file:audits.yaml][Definition review]] and [[file:validation.org][validation]].
