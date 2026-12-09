@@ -48,3 +48,27 @@ reviews:
     prior_finding_dispositions: []
     provisional_conditions: []
     limitations: [HTML inspected without visual inspection of the operator's display. Product validation remains pending.]
+  - id: delivery-code-c1-r1
+    timestamp: "2026-12-09T17:13:30Z"
+    profile: SDLC
+    gate: delivery-code
+    readiness_check: delivery-code
+    cycle: 1
+    round: 1
+    method: self
+    reviewer: current author session
+    recorder: current author session
+    separation: same context
+    candidate:
+      commit: 854f0b051b18a491490b5262af800a71d2b6e319
+      delta: null
+    verdict: PASS
+    criteria: [approved shortcut behaviours, serialized edits, stable identities, legacy settings, host boundary, user documentation]
+    evidence:
+      - Inspected plugin registration, settings picker, changes and removal, failure handling and exact-path opening against the approved design.
+      - Confirmed the product documentation distinguishes the Today ribbon from additional commands and documents switching from the legacy plugin ID.
+      - make lint and make build passed. Delivery-code readiness reported three criteria and one AMBER user test.
+    findings: []
+    prior_finding_dispositions: []
+    provisional_conditions: []
+    limitations: [Keyboard binding and persistence in macOS and iOS Obsidian await operator verification.]

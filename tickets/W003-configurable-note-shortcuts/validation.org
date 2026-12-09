@@ -11,3 +11,9 @@
 :END:
 
 - Procedure :: [[file:spec.org::#ut-003-1][Bind and exercise shortcuts in Obsidian]]
+
+* Candidate checks
+- Candidate :: =feature/W003-configurable-note-shortcuts= at =854f0b0=.
+- 2026-12-09 :: =make lint= and =make build= exited successfully.
+  Build verified the three package files and manifest version 1.0.7.
+  Neither check exercises the live Obsidian host.
