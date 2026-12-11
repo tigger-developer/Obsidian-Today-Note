@@ -1,5 +1,5 @@
 // ABOUTME: Provides the Obsidian command, ribbon icon, and note configuration.
-// ABOUTME: Uses the host file picker and public vault APIs to open one fixed note.
+// ABOUTME: Uses the host file picker and public vault APIs to open configured notes.
 
 const {
 	FuzzySuggestModal,
@@ -13,47 +13,90 @@ const {
 
 const DEFAULT_SETTINGS = {
 	targetPath: "",
+	shortcuts: [],
 };
 
 class DailyNoteKeyPlugin extends Plugin {
 	settings = { ...DEFAULT_SETTINGS };
+	pendingSave = Promise.resolve();
 
 	async onload() {
 		await this.loadSettings();
 
-		this.addCommand({
-			id: "open-today-note",
-			name: "Open today note",
-			callback: () => {
-				void this.openTodayNote().catch(() => {
-					new Notice("Could not open today note.");
-				});
-			},
-		});
-
-		this.ribbonIconEl = this.addRibbonIcon("calendar", "Open today note", () => {
-			void this.openTodayNote().catch(() => {
-				new Notice("Could not open today note.");
-			});
-		});
+		const openToday = () => this.openNote(this.settings.targetPath, "Today note");
+		this.addCommand({ id: "open-today-note", name: "Open today note", callback: openToday });
+		for (const entry of this.settings.shortcuts) this.registerShortcut(entry);
+		this.ribbonIconEl = this.addRibbonIcon("calendar", "Open today note", openToday);
 		this.updateRibbonStatus();
 		this.registerEvent(this.app.vault.on("create", () => this.updateRibbonStatus()));
 		this.registerEvent(this.app.vault.on("delete", () => this.updateRibbonStatus()));
 		this.registerEvent(this.app.vault.on("rename", () => this.updateRibbonStatus()));
 
-		this.addSettingTab(new DailyNoteKeySettingTab(this.app, this));
+		this.settingsTab = new DailyNoteKeySettingTab(this.app, this);
+		this.addSettingTab(this.settingsTab);
 	}
 
 	async loadSettings() {
 		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
 	}
 
-	async saveSettings() {
-		await this.saveData(this.settings);
+	registerShortcut(entry) {
+		this.addCommand({
+			id: "note-" + entry.id,
+			name: "Open " + entry.path,
+			callback: () => this.openNote(entry.path, entry.path),
+		});
 	}
 
-	getConfiguredFile() {
-		const file = this.app.vault.getAbstractFileByPath(this.settings.targetPath);
+	editSettings(propose) {
+		this.pendingSave = this.pendingSave.then(async () => {
+			if (this.unloaded) return;
+			const previous = this.settings;
+			const next = propose(previous);
+			if (!next) return;
+			await this.saveData(next);
+			this.settings = next;
+			if (this.unloaded) return;
+			// Immutable edits preserve the objects for every unaffected command.
+			const retained = new Set(next.shortcuts);
+			const existing = new Set(previous.shortcuts);
+			for (const entry of previous.shortcuts) {
+				if (!retained.has(entry)) this.removeCommand("note-" + entry.id);
+			}
+			for (const entry of next.shortcuts) {
+				if (!existing.has(entry)) this.registerShortcut(entry);
+			}
+			this.updateRibbonStatus();
+			this.settingsTab.display();
+		}).catch((error) => {
+			console.error("Daily Note Key: settings update failed", error);
+			new Notice("Could not update note shortcuts.");
+		});
+		return this.pendingSave;
+	}
+
+	onunload() {
+		this.unloaded = true;
+	}
+
+	selectShortcut(id, path) {
+		return this.editSettings((settings) => {
+			const entries = settings.shortcuts;
+			if (entries.some((entry) => entry.id !== id && entry.path === path)) {
+				new Notice("Already configured: " + path);
+				return;
+			}
+			if (id === null) {
+				const entry = { id: crypto.getRandomValues(new Uint32Array(4)).join("-"), path };
+				return { ...settings, shortcuts: [...entries, entry] };
+			}
+			return { ...settings, shortcuts: entries.map((entry) =>
+				entry.id === id ? { id, path } : entry) };
+		});
+	}
+
+	getConfiguredFile(path = this.settings.targetPath) {
+		const file = this.app.vault.getAbstractFileByPath(path);
 		return file instanceof TFile ? file : null;
 	}
 
@@ -74,27 +117,21 @@ class DailyNoteKeyPlugin extends Plugin {
 		);
 	}
 
-	async openTodayNote() {
-		const targetFile = this.getConfiguredFile();
-		if (!targetFile) {
-			this.updateRibbonStatus();
-			new Notice("Today note is not configured or is unavailable.");
-			return;
+	async openNote(path, label) {
+		try {
+			const file = this.getConfiguredFile(path);
+			if (!file) {
+				new Notice(label + " is not configured or is unavailable.");
+				return;
+			}
+			await this.app.workspace.getLeaf(false).openFile(file);
+		} catch {
+			new Notice("Could not open " + label + ".");
 		}
-
-		await this.app.workspace.getLeaf(false).openFile(targetFile);
-	}
-
-	openFilePicker() {
-		new TodayNoteSuggestModal(this.app, async (file) => {
-			this.settings.targetPath = file.path;
-			await this.saveSettings();
-			this.updateRibbonStatus();
-		}).open();
 	}
 }
 
-class TodayNoteSuggestModal extends FuzzySuggestModal {
+class NoteSuggestModal extends FuzzySuggestModal {
 	constructor(app, onChoose) {
 		super(app);
 		this.onChoose = onChoose;
@@ -112,7 +149,7 @@ class TodayNoteSuggestModal extends FuzzySuggestModal {
 
 	onChooseItem(file) {
 		void this.onChoose(file).catch(() => {
-			new Notice("Could not save today note selection.");
+			new Notice("Could not save note selection.");
 		});
 	}
 }
@@ -136,20 +173,40 @@ class DailyNoteKeySettingTab extends PluginSettingTab {
 			.setDesc(this.plugin.settings.targetPath || "No note selected")
 			.addButton((button) => {
 				button.setButtonText("Choose note").onClick(() => {
-					this.plugin.openFilePicker();
+					this.pickNote((path) => this.setToday(path));
 				});
 			})
 			.addExtraButton((button) => {
 				button
 					.setIcon("reset")
 					.setTooltip("Clear selected note")
-					.onClick(async () => {
-						this.plugin.settings.targetPath = "";
-						await this.plugin.saveSettings();
-						this.plugin.updateRibbonStatus();
-						this.display();
-					});
+					.onClick(() => this.setToday(""));
 			});
+		new Setting(containerEl)
+			.setName("Additional note shortcuts")
+			.setDesc("Assign keys in Obsidian Settings → Hotkeys.")
+			.addButton((button) => button.setButtonText("Add note").onClick(() =>
+				this.pickNote((path) => this.plugin.selectShortcut(null, path))));
+
+		for (const { id, path } of this.plugin.settings.shortcuts) {
+			new Setting(containerEl).setName(path)
+				.addButton((button) => button.setButtonText("Change note")
+					.setTooltip("Change note for " + path).onClick(() =>
+						this.pickNote((replacement) => this.plugin.selectShortcut(id, replacement))))
+				.addButton((button) => button.setButtonText("Remove")
+					.setTooltip("Remove shortcut for " + path).onClick(() =>
+						this.plugin.editSettings((settings) => ({
+							...settings, shortcuts: settings.shortcuts.filter((entry) => entry.id !== id),
+						}))));
+		}
+	}
+
+	setToday(targetPath) {
+		return this.plugin.editSettings((settings) => ({ ...settings, targetPath }));
+	}
+
+	pickNote(onSelect) {
+		new NoteSuggestModal(this.app, (file) => onSelect(file.path)).open();
 	}
 }
 
