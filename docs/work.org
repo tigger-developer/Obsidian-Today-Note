@@ -102,7 +102,7 @@ classification; it is provenance, not current state.
 - Specification :: [[file:../tickets/002-marketplace-prep/spec.org][W002 - marketplace prep skeleton]]
 - Validation :: [[file:../tickets/002-marketplace-prep/validation.org][W002 - preparation checks]]
 
-** ACTIVE W003 - configurable note shortcuts :feature:
+** DONE W003 - configurable note shortcuts :feature:
 :PROPERTIES:
 :CUSTOM_ID: w003
 :SOURCE: operator
@@ -110,6 +110,7 @@ classification; it is provenance, not current state.
 :END:
 
 - Specification :: [[file:../tickets/W003-configurable-note-shortcuts/spec.org][Configurable note shortcuts]]
+- Closure :: 2026-12-12. [[file:../tickets/W003-configurable-note-shortcuts/validation.org][User test and acceptance]]
 
 * Foundation - today-note-custom-hotkey
 :PROPERTIES:

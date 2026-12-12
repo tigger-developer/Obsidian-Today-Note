@@ -4,10 +4,11 @@
 #+TODO: AMBER RED | GREEN
 
 * User tests
-** AMBER UT003.1 - Bind and exercise shortcuts in Obsidian :testdef:
+** GREEN UT003.1 - Bind and exercise shortcuts in Obsidian :testdef:
 :PROPERTIES:
 :CUSTOM_ID: ut-003-1-result
-:REASON: Awaiting operator validation in Obsidian on macOS and iOS.
+:REVISION: 9df12d2 (merged candidate)
+:EVIDENCE: Operator reported user tests passed and accepted the change on 2026-12-12.
 :END:
 
 - Procedure :: [[file:spec.org::#ut-003-1][Bind and exercise shortcuts in Obsidian]]
@@ -17,3 +18,7 @@
 - 2026-12-09 :: =make lint= and =make build= exited successfully.
   Build verified the three package files and manifest version 1.0.7.
   Neither check exercises the live Obsidian host.
+
+* Closure
+- 2026-12-12 :: User validation passed. Operator accepted the change and requested closure.
+- Documentation :: README, manifest description, Vision and Architecture updated in the merged change.
