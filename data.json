@@ -1,3 +1,13 @@
 {
-  "targetPath": "today.md"
+  "targetPath": "today.md",
+  "shortcuts": [
+    {
+      "id": "2509120696-888440528-3232945650-1509278131",
+      "path": "inbox.md"
+    },
+    {
+      "id": "2345597546-834337367-420022129-2947545720",
+      "path": "quick capture.md"
+    }
+  ]
 }
